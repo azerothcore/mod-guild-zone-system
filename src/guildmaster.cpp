@@ -1,5 +1,6 @@
 #include "DatabaseEnv.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
 #include "World.h"
@@ -81,7 +82,7 @@ public:
         uint32 map;
 
         if (getGuildHouseCoords(player->GetGuildId(), x, y, z, map))
-            player->TeleportTo(map, x, y, z, 0.0f);
+            player->GetMovementMgr().TeleportTo(map, x, y, z, 0.0f);
         else
             _creature->Whisper(MSG_NOGUILDHOUSE, LANG_UNIVERSAL, player);
     }
